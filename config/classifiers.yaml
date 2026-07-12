@@ -1,0 +1,118 @@
+# Classifier rules — separable from main config for easier tuning.
+# These are merged into the classifier config section at load time.
+
+erp_prefixes:
+  GP:
+    - "[GP]"
+    - "Great Plains"
+    - "Microsoft GP"
+    - "Dynamics GP"
+    - "GP export"
+  INTACCT:
+    - "[INTACCT]"
+    - "Sage Intacct"
+    - "Intacct"
+    - "intacct export"
+  QBD:
+    - "[QBD]"
+    - "QuickBooks Desktop"
+    - "QBD"
+    - "quickbooks export"
+  SAP:
+    - "[SAP]"
+    - "SAP B1"
+    - "SAP Business One"
+    - "sap export"
+  NETSUITE:
+    - "[NETSUITE]"
+    - "NetSuite"
+    - "Oracle NetSuite"
+    - "netsuite export"
+  BRIDGE:
+    - "[BRIDGE]"
+    - "bridge driver"
+    - "bridge export"
+  XERO:
+    - "[XERO]"
+    - "Xero"
+    - "xero export"
+
+category_patterns:
+  EXPORT_MISMATCH:
+    - "PostExportValidation"
+    - "mismatch"
+    - "amount differs"
+    - "export validation"
+    - "validation error"
+  DECIMAL_PRECISION:
+    - "decimal"
+    - "too many characters"
+    - "precision"
+    - "rate decimals"
+    - "truncat"
+    - "rounding"
+  PRE_REQUISITE:
+    - "CHECK PRE-REQUISITES"
+    - "pre-requisite"
+    - "prerequisite"
+    - "pre-req"
+  FIELD_MAPPING:
+    - "field mapping"
+    - "mapping error"
+    - "unmapped field"
+    - "field not found"
+    - "mapping mismatch"
+  EXPORT_FAILURE:
+    - "export error"
+    - "export failed"
+    - "export timeout"
+    - "cannot export"
+    - "export exception"
+  SYNC_ERROR:
+    - "sync error"
+    - "sync failed"
+    - "out of sync"
+    - "synchronization"
+    - "sync mismatch"
+  CONFIGURATION:
+    - "configuration error"
+    - "config issue"
+    - "setup error"
+    - "misconfigured"
+  FEATURE_REQUEST:
+    - "feature request"
+    - "enhancement"
+    - "add support"
+    - "functionality add"
+    - "new feature"
+  PERFORMANCE:
+    - "slow"
+    - "timeout"
+    - "performance"
+    - "latency"
+    - "memory"
+    - "cpu"
+
+severity_keywords:
+  critical:
+    - "blocking"
+    - "production down"
+    - "data loss"
+    - "urgent p1"
+    - "critical"
+    - "outage"
+  high:
+    - "recurring"
+    - "multiple customers"
+    - "export blocked"
+    - "p2"
+    - "high priority"
+  medium:
+    - "workaround"
+    - "single customer"
+    - "intermittent"
+  low:
+    - "enhancement"
+    - "nice to have"
+    - "documentation"
+    - "cosmetic"

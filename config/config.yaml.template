@@ -1,0 +1,95 @@
+# stampli-jira-resolver configuration
+# Copy to ~/.stampli-jira-resolver/config.yaml and fill in values.
+# Environment variables can be referenced with ${VAR_NAME} or ${VAR_NAME:default}.
+
+# Credentials: JIRA_EMAIL + JIRA_API_TOKEN, or JIRA_API_TOKEN_FILE (path),
+# or JIRA_API_TOKEN_CMD (shell printing token, e.g. macOS Keychain).
+jira:
+  url: "https://stampli.atlassian.net"
+  email: "${JIRA_EMAIL}"
+  api_token: "${JIRA_API_TOKEN}"
+  projects:
+    - key: "DEV"
+    - key: "SS20"
+  jql_filter: "assignee = currentUser() AND status != Done ORDER BY updated DESC"
+  max_results: 50
+
+classifier:
+  erp_prefixes:
+    GP: ["[GP]", "Great Plains", "Microsoft GP", "Dynamics GP"]
+    INTACCT: ["[INTACCT]", "Sage Intacct", "Intacct"]
+    QBD: ["[QBD]", "QuickBooks Desktop", "QBD"]
+    SAP: ["[SAP]", "SAP B1", "SAP Business One"]
+    NETSUITE: ["[NETSUITE]", "NetSuite", "Oracle NetSuite"]
+    BRIDGE: ["[BRIDGE]", "bridge driver"]
+    XERO: ["[XERO]", "Xero"]
+  category_patterns:
+    EXPORT_MISMATCH: ["PostExportValidation", "mismatch", "amount differs"]
+    DECIMAL_PRECISION: ["decimal", "too many characters", "precision", "rate decimals"]
+    PRE_REQUISITE: ["CHECK PRE-REQUISITES", "pre-requisite", "prerequisite"]
+    FIELD_MAPPING: ["field mapping", "mapping error", "unmapped field"]
+    EXPORT_FAILURE: ["export error", "export failed", "export timeout"]
+    SYNC_ERROR: ["sync error", "sync failed", "out of sync"]
+    CONFIGURATION: ["config", "configuration error", "setup"]
+    FEATURE_REQUEST: ["feature request", "enhancement", "add support", "functionality add"]
+    PERFORMANCE: ["slow", "timeout", "performance", "latency"]
+  severity_keywords:
+    critical: ["blocking", "production down", "data loss", "urgent p1"]
+    high: ["recurring", "multiple customers", "export blocked"]
+    medium: ["workaround", "single customer"]
+    low: ["enhancement", "nice to have", "documentation"]
+
+resolver:
+  auto_resolve_tiers: ["observe", "analyze"]
+  plan_only_tiers: ["plan", "mutate"]
+  max_evidence_age_hours: 24
+
+stampli:
+  core_dirs:
+    - "~/stampli/stampli1/core"
+  default_runstate: "ENV1"
+  search_paths:
+    - "~/stampli/stampli1/core"
+    - "~/stampli/stampli1/payments"
+
+# Claude Code CLI — uses your ~/.zshrc `claude` function/alias (Bedrock) via zsh -ilc
+claude_agent:
+  enabled: true
+  timeout_seconds: 300
+  shell: "/bin/zsh"
+  shell_flags: "-ilc"
+  zsh_prelude: "setopt aliases 2>/dev/null; "
+  # Optional: call binary directly with extra env (skip shell function)
+  # binary: "/opt/homebrew/bin/claude"
+  # env: {}
+
+# Related PRs on GitHub (requires `gh` CLI auth: gh auth login)
+github:
+  enabled: true
+  repos:
+    - "Stampli/core"
+  pr_limit: 5
+  # When true, pass GH_TOKEN from `gh auth token` to gh subprocess (same login as Chrome/gh).
+  use_gh_cli_token: true
+  # Optional: extra PR URLs always appended to evidence + Claude prompts (e.g. Intacct STAMPLI_LINK fixes).
+  reference_urls: []
+
+context_sources:
+  cursor_archive: "/Users/mst/.cursor/projects/Users-mst-cursor/agent-transcripts"
+  dynamodb_mcp: "user-dynamodb-cursor-metadata"
+  # Optional: paste JSON/text from Cursor MCP (DynamoDB) so CLI runs don't need Claude MCP:
+  # dynamodb_context_file: "~/.stampli-jira-resolver/dynamodb-context.json"
+
+logging:
+  level: "INFO"
+  file: "~/.stampli-jira-resolver/resolver.log"
+  evidence_dir: "~/.stampli-jira-resolver/evidence"
+  max_log_size_mb: 50
+
+reporting:
+  comment_prefix: "[stampli-jira-resolver]"
+  include_evidence: true
+  include_commands_run: true
+  max_evidence_line_chars: 600
+  transition_on_resolve: false
+  resolved_status: "Done"
