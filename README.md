@@ -12,7 +12,7 @@ cd ~/stampli-jira-resolver
 pip install -e .
 
 # Set credentials (any one token source is enough)
-export JIRA_EMAIL="michal.s@stampli.com"
+export JIRA_EMAIL="your.email@example.com"
 export JIRA_API_TOKEN="your-api-token"
 # Optional alternatives to JIRA_API_TOKEN:
 # export JIRA_API_TOKEN_FILE="$HOME/.stampli-jira-resolver/jira_api_token"
